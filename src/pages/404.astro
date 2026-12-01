@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Wordmark from "../components/Wordmark.astro";
+---
+<Base title="الصفحة مش موجودة · Zesty" description="الصفحة دي مش موجودة." noindex>
+  <main class="nf container">
+    <a href="/" aria-label="Zesty — الرئيسية"><Wordmark size="2.5rem" /></a>
+    <div class="block nf__block">
+      <span class="pill en">404</span>
+      <h1>الصفحة دي اتاكلت 🍰</h1>
+      <p>يمكن اللينك غلط، أو الصفحة لسه بتتخبز.</p>
+      <a class="btn btn--primary" href="/">ارجع للرئيسية</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { display: grid; gap: var(--s-6); justify-items: center; padding-block: var(--s-8); text-align: center; }
+  .nf a { text-decoration: none; }
+  .nf__block { display: grid; gap: var(--s-4); justify-items: center; max-width: 560px; width: 100%; }
+  .nf__block h1 { font-size: var(--fs-h1); }
+</style>

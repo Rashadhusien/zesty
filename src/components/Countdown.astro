@@ -1,0 +1,64 @@
+---
+// Counts down to site.launchAt (Cairo time). Flips the page to "live" client-side at zero
+// by setting data-launched on <html>, so no redeploy is needed on launch day.
+import site from "../content/site.json";
+const units = [
+  { key: "d", label: "يوم" },
+  { key: "h", label: "ساعة" },
+  { key: "m", label: "دقيقة" },
+  { key: "s", label: "ثانية" },
+];
+---
+<div class="countdown" data-countdown={site.launchAt} role="timer" aria-label="الوقت الباقي على الافتتاح">
+  {units.map((u) => (
+    <div class="countdown__cell">
+      <span class="countdown__num en" data-unit={u.key}>--</span>
+      <span class="countdown__label">{u.label}</span>
+    </div>
+  ))}
+</div>
+
+<script>
+  const el = document.querySelector<HTMLElement>("[data-countdown]");
+  if (el) {
+    const target = new Date(el.dataset.countdown!).getTime();
+    const cells = {
+      d: el.querySelector<HTMLElement>('[data-unit="d"]')!,
+      h: el.querySelector<HTMLElement>('[data-unit="h"]')!,
+      m: el.querySelector<HTMLElement>('[data-unit="m"]')!,
+      s: el.querySelector<HTMLElement>('[data-unit="s"]')!,
+    };
+    const pad = (n: number) => String(n).padStart(2, "0");
+    let timer = 0;
+    const tick = () => {
+      const left = target - Date.now();
+      if (left <= 0) {
+        document.querySelectorAll<HTMLElement>("[data-mode]").forEach((n) => (n.dataset.mode = "live"));
+        window.clearInterval(timer);
+        return;
+      }
+      const s = Math.floor(left / 1000);
+      cells.d.textContent = String(Math.floor(s / 86400));
+      cells.h.textContent = pad(Math.floor((s % 86400) / 3600));
+      cells.m.textContent = pad(Math.floor((s % 3600) / 60));
+      cells.s.textContent = pad(s % 60);
+    };
+    tick();
+    timer = window.setInterval(tick, 1000);
+  }
+</script>
+
+<style>
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); direction: rtl; }
+  .countdown__cell {
+    background: var(--z-cream-50); border-radius: var(--r-md);
+    padding: var(--s-3) var(--s-1) var(--s-2); text-align: center;
+    box-shadow: 0 1px 0 var(--z-cocoa-a12);
+  }
+  .countdown__num {
+    display: block; font-family: var(--font-head-en); font-weight: 700;
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); line-height: 1; color: var(--z-cocoa);
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown__label { display: block; margin-top: var(--s-1); font-size: var(--fs-small); color: var(--z-cocoa-700); font-weight: 500; }
+</style>

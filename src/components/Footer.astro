@@ -1,0 +1,37 @@
+---
+import site from "../content/site.json";
+import { waLink } from "../lib/whatsapp";
+import Wordmark from "./Wordmark.astro";
+const year = new Date().getFullYear();
+const socials = Object.entries(site.socials).filter(([, url]) => url) as [string, string][];
+const local = site.whatsappNumber.replace(/^20/, "0");
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Wordmark tone="cream" size="2.75rem" />
+      <p>حلويات غربية بإيد الشيف · القاهرة</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href={waLink(site.whatsappNumber)} data-wa="whatsapp_click" data-place="footer" target="_blank" rel="noopener">واتساب: <bdi>{local}</bdi></a></li>
+      {socials.map(([name, url]) => (
+        <li><a href={url} target="_blank" rel="noopener" class="en">{name}</a></li>
+      ))}
+    </ul>
+    <p class="footer__copy"><bdi>© {year} Zesty</bdi></p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--z-dark); color: var(--z-cream); padding-block: var(--s-7) calc(var(--s-7) + 72px); }
+  .footer__inner { display: grid; gap: var(--s-5); }
+  .footer__brand p { color: var(--z-berry); font-size: var(--fs-small); margin-top: var(--s-1); }
+  .footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
+  .footer a { color: var(--z-cream); }
+  .footer a:hover { color: var(--z-berry); }
+  .footer__copy { font-size: var(--fs-small); color: var(--z-cream-200); opacity: .8; }
+  @media (min-width: 768px) {
+    .footer__inner { grid-template-columns: 1fr auto; align-items: end; }
+    .footer__copy { grid-column: 1 / -1; }
+  }
+</style>
