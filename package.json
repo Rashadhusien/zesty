@@ -1,0 +1,19 @@
+{
+  "name": "zesty-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-brand.mjs",
+    "preview": "astro preview",
+    "check:brand": "node scripts/check-brand.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.1.0",
+    "@fontsource-variable/fraunces": "^5.1.0",
+    "@fontsource/playball": "^5.1.0",
+    "@fontsource/tajawal": "^5.1.0",
+    "astro": "^5.0.0"
+  }
+}

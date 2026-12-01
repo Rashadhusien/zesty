@@ -1,0 +1,222 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Wordmark from "../components/Wordmark.astro";
+import Countdown from "../components/Countdown.astro";
+import WhatsAppIcon from "../components/WhatsAppIcon.astro";
+import site from "../content/site.json";
+import { waLink, MSG } from "../lib/whatsapp";
+
+import heroPoster from "../assets/img/hero-poster.jpg";
+import wholeA from "../assets/img/whole-a.jpg";
+import sliceB from "../assets/img/slice-b.jpg";
+import miniB from "../assets/img/mini-b.jpg";
+
+const poster = await getImage({ src: heroPoster, format: "webp", width: 720, quality: 78 });
+const remindLink = waLink(site.whatsappNumber, MSG.remindMe);
+const orderLink = waLink(site.whatsappNumber, "أهلاً Zesty 👋 عايز أطلب San Sebastian");
+const isLive = site.launchMode === "live";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  name: "Zesty",
+  url: site.siteUrl,
+  servesCuisine: "Desserts",
+  areaServed: "Cairo",
+  address: { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
+};
+
+const gallery = [
+  { src: wholeA, alt: "تشيز كيك سان سيباستيان كاملة بوشها المحروق", label: "كاملة" },
+  { src: sliceB, alt: "شريحة سان سيباستيان باين فيها القلب الكريمي", label: "شريحة" },
+  { src: miniB, alt: "سان سيباستيان ميني لفرد واحد", label: "ميني" },
+];
+---
+<Base
+  title="Zesty · San Sebastian Cheesecake في القاهرة"
+  description="سان سيباستيان بوش محروق وقلب كريمي، بتتعمل طازة بالطلب. بنفتح ١ يناير ٢٠٢٧ — اطلب على واتساب."
+  schema={schema}
+>
+  <header class="topbar" data-mode={site.launchMode}>
+    <div class="container topbar__inner">
+      <a href="/" aria-label="Zesty — الرئيسية" class="topbar__logo"><Wordmark size="2.25rem" /></a>
+      <a class="btn btn--primary topbar__cta when-pre" href={remindLink}
+         data-wa="remind_me_click" data-place="header" target="_blank" rel="noopener">فكرني</a>
+      <a class="btn btn--primary topbar__cta when-live" href={orderLink}
+         data-wa="cta_order_click" data-place="header" target="_blank" rel="noopener">اطلب</a>
+    </div>
+  </header>
+
+  <main data-mode={site.launchMode}>
+    <!-- HERO -->
+    <section class="hero container">
+      <figure class="hero__media">
+        <video class="hero__video" muted loop playsinline preload="metadata" poster={poster.src}
+               width="720" height="900" aria-hidden="true" data-hero>
+          <source src="/video/hero-whole.webm" type="video/webm" />
+          <source src="/video/hero-whole.mp4" type="video/mp4" />
+        </video>
+      </figure>
+
+      <div class="hero__block block">
+        <span class="pill when-pre">قريب جداً</span>
+        <span class="pill when-live">فتحنا! 🎉</span>
+        <p class="hero__accent accent" lang="en" dir="ltr">San Sebastian</p>
+        <h1 class="hero__title">وش محروق وقلب كريمي</h1>
+        <p class="hero__sub when-pre">من مطبخ Zesty، بتتعمل طازة بالطلب.<br />بنفتح <strong>١ يناير ٢٠٢٧</strong></p>
+        <p class="hero__sub when-live">بتتعمل طازة بالطلب، ونوصلهالك لحد البيت.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary when-pre" href={remindLink} data-wa="remind_me_click" data-place="hero" target="_blank" rel="noopener">
+            <WhatsAppIcon /> فكرني يوم الافتتاح
+          </a>
+          <a class="btn btn--primary when-live" href={orderLink} data-wa="cta_order_click" data-place="hero" target="_blank" rel="noopener">
+            <WhatsAppIcon /> اطلب دلوقتي
+          </a>
+          <a class="btn btn--secondary" href="#why">شوفها من قريب</a>
+        </div>
+
+        <div class="when-pre hero__countdown"><Countdown /></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why" class="section why">
+      <div class="container why__inner">
+        <div class="why__img reveal">
+          <Image src={sliceB} alt="شريحة سان سيباستيان باين فيها القلب الكريمي" widths={[360, 540, 720]}
+                 sizes="(min-width: 1024px) 420px, 80vw" format="webp" quality={80} />
+        </div>
+        <div class="why__text reveal">
+          <span class="pill">ليه بتاعتنا؟</span>
+          <h2>الوش المحروق مش غلطة</h2>
+          <ul class="why__list">
+            <li><strong>الوش المحروق</strong> هو سر الطعم، كراميل خفيف بيدّي عمق.</li>
+            <li><strong>قلب كريمي</strong> ناعم من جوه، بيسيح مع أول معلقة.</li>
+            <li><strong>طازة بالطلب</strong>، بنخبزها مخصوص ليك.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery">
+      <div class="container">
+        <div class="gallery__head reveal">
+          <span class="pill">San Sebastian</span>
+          <h2>كاملة، شريحة، أو ميني</h2>
+          <p class="gallery__note">الأسعار والأحجام بتنزل قبل الافتتاح.</p>
+        </div>
+        <ul class="gallery__grid">
+          {gallery.map((g) => (
+            <li class="gallery__item reveal">
+              <Image src={g.src} alt={g.alt} widths={[320, 480, 640]}
+                     sizes="(min-width: 1024px) 360px, (min-width: 768px) 30vw, 80vw" format="webp" quality={80} />
+              <span class="gallery__label">{g.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- END CARD -->
+    <section class="endcard">
+      <div class="container endcard__inner">
+        <Wordmark tone="cream" size="clamp(3.5rem, 2.5rem + 5vw, 6rem)" as="div" />
+        <p class="endcard__cta when-pre">استنونا ١ يناير</p>
+        <p class="endcard__cta when-live">اطلب دلوقتي</p>
+        <a class="btn btn--on-dark when-pre" href={remindLink} data-wa="remind_me_click" data-place="endcard" target="_blank" rel="noopener">
+          <WhatsAppIcon /> فكرني على واتساب
+        </a>
+        <a class="btn btn--on-dark when-live" href={orderLink} data-wa="cta_order_click" data-place="endcard" target="_blank" rel="noopener">
+          <WhatsAppIcon /> اطلب على واتساب
+        </a>
+        {!site.handle.includes("PLACEHOLDER") && <span class="pill endcard__handle en">{site.handle}</span>}
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  // Autoplay the hero loop only when motion and data are OK (SRS FR-H-02).
+  const v = document.querySelector<HTMLVideoElement>("[data-hero]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const saveData = (navigator as any).connection?.saveData === true;
+  if (v && !reduce && !saveData) {
+    v.play().catch(() => {});
+  }
+</script>
+
+<style>
+  /* live / pre-launch switch: server mode OR client flip at launchAt */
+  [data-mode="prelaunch"] .when-live { display: none !important; }
+  [data-mode="live"] .when-pre { display: none !important; }
+
+  /* topbar */
+  .topbar { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--z-cream) 92%, transparent);
+            backdrop-filter: blur(8px); border-bottom: 1px solid var(--z-cream-200); }
+  .topbar__inner { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .topbar__logo { text-decoration: none; }
+  .topbar__cta { min-height: 44px; padding: 0 22px; font-size: 1rem; }
+
+  /* hero */
+  .hero { display: grid; gap: var(--s-5); padding-block: var(--s-5) var(--s-8); }
+  .hero__media { margin: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-soft);
+                 background: var(--z-cream-200); aspect-ratio: 4 / 5; max-width: var(--media-max); }
+  .hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  @media (max-width: 1023px) {
+    .hero { gap: var(--s-3); padding-top: var(--s-3); }
+    .hero__media { aspect-ratio: auto; height: min(42svh, 80vw); }
+    .hero__block { padding: var(--s-5); gap: var(--s-2); }
+  }
+  .hero__block { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .hero__accent { font-family: var(--font-accent); font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+                  color: var(--z-berry-600); line-height: 1.1; }
+  .hero__title { font-size: var(--fs-h1); }
+  .hero__sub { font-size: var(--fs-body-lg); color: var(--z-cocoa); }
+  .hero__countdown { width: 100%; margin-block: var(--s-2); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
+  @media (max-width: 479px) { .hero__actions .btn { width: 100%; } }
+
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: 1.05fr 1fr; align-items: center; gap: var(--s-7); padding-block: var(--s-7) var(--s-9); }
+    .hero__block { order: -1; padding: var(--s-7); }
+    .hero__media { max-width: 560px; justify-self: end; }
+  }
+
+  /* why */
+  .why { background: var(--z-berry-100); }
+  .why__inner { display: grid; gap: var(--s-6); align-items: center; }
+  .why__img { max-width: 420px; justify-self: center; }
+  .why__img :global(img) { border-radius: var(--r-lg); }
+  .why__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .why__text h2 { font-size: var(--fs-h2); }
+  .why__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-3); }
+  .why__list li { position: relative; padding-inline-start: 28px; }
+  .why__list li::before { content: ""; position: absolute; inset-inline-start: 0; top: .7em; width: 12px; height: 12px;
+                          border-radius: 50%; background: var(--z-berry-600); }
+  @media (min-width: 768px) { .why__inner { grid-template-columns: 1fr 1.2fr; } }
+
+  /* gallery */
+  .gallery__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .gallery__head h2 { font-size: var(--fs-h2); }
+  .gallery__note { color: var(--z-cocoa-700); font-size: var(--fs-small); }
+  .gallery__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4);
+                   grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
+                   padding-bottom: var(--s-2); scrollbar-width: none; }
+  .gallery__grid::-webkit-scrollbar { display: none; }
+  .gallery__item { scroll-snap-align: start; position: relative; background: var(--z-cream-50); border-radius: var(--r-md); overflow: hidden; }
+  .gallery__label { position: absolute; top: var(--s-3); inset-inline-start: var(--s-3);
+                    background: var(--z-cocoa); color: var(--z-cream); border-radius: var(--r-pill);
+                    padding: 2px 14px; font-weight: 700; font-size: var(--fs-small); }
+  @media (min-width: 768px) {
+    .gallery__grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  }
+
+  /* end card */
+  .endcard { background: var(--z-cocoa); color: var(--z-cream); padding-block: var(--s-9); text-align: center; }
+  .endcard__inner { display: flex; flex-direction: column; align-items: center; gap: var(--s-4); }
+  .endcard__cta { font-size: var(--fs-h2); font-weight: 800; color: var(--z-cream); }
+  .endcard__handle { background: var(--z-berry); color: var(--z-cocoa); }
+</style>

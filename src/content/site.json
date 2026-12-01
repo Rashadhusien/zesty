@@ -1,0 +1,22 @@
+{
+  "launchMode": "prelaunch",
+  "launchAt": "2027-01-01T00:00:00+02:00",
+  "orderingOpen": true,
+  "whatsappNumber": "201040704791",
+  "leadTimeDays": null,
+  "closedWeekdays": [],
+  "closedDates": [],
+  "pickupAvailable": null,
+  "pickupArea_ar": "[PLACEHOLDER]",
+  "deliveryZones": [
+    { "id": "zone-1", "label_ar": "[PLACEHOLDER منطقة]", "fee": null }
+  ],
+  "socials": {
+    "instagram": null,
+    "tiktok": null,
+    "facebook": null
+  },
+  "handle": "@[PLACEHOLDER]",
+  "orderHours_ar": "[PLACEHOLDER]",
+  "siteUrl": "https://zesty.pages.dev"
+}

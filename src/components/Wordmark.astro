@@ -1,0 +1,14 @@
+---
+// [PLACEHOLDER] text wordmark (Playball "Zesty", same as the reels' end card)
+// until the official SVG files from zesty-logo/ are added. Always on a solid block.
+interface Props { tone?: "cocoa" | "cream" | "berry"; size?: string; as?: "span" | "div" }
+const { tone = "cocoa", size = "2rem", as: Tag = "span" } = Astro.props;
+---
+<Tag class:list={["wordmark", `wordmark--${tone}`]} style={`--wm-size:${size}`} lang="en" dir="ltr">Zesty</Tag>
+
+<style>
+  .wordmark { font-family: var(--font-accent); font-size: var(--wm-size); line-height: 1.1; display: inline-block; }
+  .wordmark--cocoa { color: var(--z-cocoa); }
+  .wordmark--cream { color: var(--z-cream); }
+  .wordmark--berry { color: var(--z-berry); }
+</style>

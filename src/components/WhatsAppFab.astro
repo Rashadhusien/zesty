@@ -1,0 +1,22 @@
+---
+import site from "../content/site.json";
+import { waLink, MSG } from "../lib/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
+---
+<a class="fab" href={waLink(site.whatsappNumber, MSG.hello)} data-wa="fab_whatsapp_click" data-place="fab"
+   target="_blank" rel="noopener" aria-label="كلمنا على واتساب">
+  <WhatsAppIcon />
+</a>
+
+<style>
+  .fab {
+    position: fixed; inset-inline-end: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+    width: 58px; height: 58px; border-radius: var(--r-pill);
+    display: grid; place-items: center;
+    background: var(--z-cocoa); color: var(--z-cream);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--dur-fast) var(--ease-soft), background var(--dur-fast) var(--ease-soft);
+  }
+  .fab:hover { background: var(--z-dark); transform: translateY(-2px); }
+  .fab :global(svg) { width: 28px; height: 28px; }
+</style>
