@@ -1,0 +1,37 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": "Zesty — Berry Cream",
+  "color": {
+    "cream":     { "$value": "#FCF1D0", "$description": "vanilla — main background (60%)" },
+    "berry":     { "$value": "#FFC6C6", "$description": "accent blocks & pills (10%) — never text on cream" },
+    "cocoa":     { "$value": "#4E342E", "$description": "text, buttons, header (30%)" },
+    "dark":      { "$value": "#2A1C18", "$description": "headings, dark sections, footer" },
+    "berry-600": { "$value": "#9C4F55", "$description": "links, prices, emphasis" },
+    "cocoa-700": { "$value": "#6D4C41", "$description": "secondary text" },
+    "cream-50":  { "$value": "#FFF9EA", "$description": "cards on cream" },
+    "cream-200": { "$value": "#F3E2B8", "$description": "borders, dividers" },
+    "berry-100": { "$value": "#FFE3E3", "$description": "focus rings, light tags" }
+  },
+  "font": {
+    "arabic":    { "$value": "Tajawal",  "weights": [400, 500, 700, 800] },
+    "heading-en":{ "$value": "Fraunces", "weights": [600, 700] },
+    "accent":    { "$value": "Playball", "weights": [400], "$description": "product name only, 1–2 words" },
+    "body-en":   { "$value": "DM Sans",  "weights": [400, 500, 700] }
+  },
+  "radius":  { "sm": "10px", "md": "18px", "lg": "28px", "pill": "999px" },
+  "space":   [4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
+  "shadow":  {
+    "soft": "0 8px 24px rgba(42,28,24,.10)",
+    "lift": "0 16px 40px rgba(42,28,24,.16)"
+  },
+  "breakpoint": { "sm": 480, "md": 768, "lg": 1024, "xl": 1280 },
+  "motion": {
+    "ease-soft": "cubic-bezier(.22,.61,.36,1)",
+    "fast": "150ms", "base": "250ms", "slow": "600ms"
+  },
+  "contrast": {
+    "cocoa/cream": 10.05, "dark/cream": 14.58, "cocoa/berry": 7.63,
+    "berry-600/cream": 5.09, "cocoa-700/cream": 6.75, "berry-600/berry": 3.86,
+    "berry/cream": 1.32
+  }
+}

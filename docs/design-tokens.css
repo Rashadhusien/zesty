@@ -1,0 +1,118 @@
+/* Zesty — Berry Cream design tokens (web)
+   Source of truth: 03-design-system.md
+   Any colour not defined here = bug. */
+
+@font-face { font-family: "Tajawal";  src: url("/fonts/tajawal-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tajawal";  src: url("/fonts/tajawal-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tajawal";  src: url("/fonts/tajawal-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tajawal";  src: url("/fonts/tajawal-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("/fonts/fraunces-var.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Playball"; src: url("/fonts/playball-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DM Sans";  src: url("/fonts/dmsans-var.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  /* ---- Colour: core palette ---- */
+  --z-cream:      #FCF1D0; /* vanilla — 60% backgrounds */
+  --z-berry:      #FFC6C6; /* 10% accents, blocks, pills (never text on cream) */
+  --z-cocoa:      #4E342E; /* 30% text, buttons, header */
+  --z-dark:       #2A1C18; /* headings, dark sections, footer */
+  --z-berry-600:  #9C4F55; /* links, prices, emphasis */
+  --z-cocoa-700:  #6D4C41; /* secondary text */
+
+  /* ---- Colour: derived tints (same hues) ---- */
+  --z-cream-50:   #FFF9EA;
+  --z-cream-200:  #F3E2B8;
+  --z-berry-100:  #FFE3E3;
+  --z-cocoa-a12:  rgba(78, 52, 46, .12);
+
+  /* ---- Semantic ---- */
+  --bg:            var(--z-cream);
+  --bg-card:       var(--z-cream-50);
+  --bg-accent:     var(--z-berry);
+  --bg-inverse:    var(--z-dark);
+  --text:          var(--z-cocoa);
+  --text-strong:   var(--z-dark);
+  --text-muted:    var(--z-cocoa-700);
+  --text-inverse:  var(--z-cream);
+  --link:          var(--z-berry-600);
+  --border:        var(--z-cream-200);
+  --focus-ring:    var(--z-cocoa);
+  --error:         var(--z-berry-600);
+
+  /* ---- Type ---- */
+  --font-ar:      "Tajawal", system-ui, sans-serif;
+  --font-head-en: "Fraunces", Georgia, serif;
+  --font-accent:  "Playball", cursive;
+  --font-en:      "DM Sans", system-ui, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --fs-h1:      clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-h2:      clamp(1.625rem, 1.25rem + 1.6vw, 2.375rem);
+  --fs-h3:      clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+  --fs-body-lg: clamp(1.125rem, 1.08rem + .2vw, 1.25rem);
+  --fs-body:    clamp(1rem, .96rem + .2vw, 1.125rem);
+  --fs-small:   .875rem;
+  --fs-price:   clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+
+  --lh-body: 1.7;
+  --lh-head: 1.25;
+
+  /* ---- Space (4px base) ---- */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+
+  /* ---- Radius ---- */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* ---- Shadow ---- */
+  --shadow-soft: 0 8px 24px rgba(42, 28, 24, .10);
+  --shadow-lift: 0 16px 40px rgba(42, 28, 24, .16);
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --media-max: 720px; /* source footage is 480p+upscale: never full-bleed */
+
+  /* ---- Motion ---- */
+  --ease-soft: cubic-bezier(.22, .61, .36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 600ms;
+
+  /* ---- Touch ---- */
+  --tap-min: 44px;
+  --btn-h: 52px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; }
+}
+
+/* ---- Base ---- */
+html { background: var(--bg); color: var(--text); font-family: var(--font-ar); font-size: 100%; }
+body { font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: 0; }
+h1, h2, h3 { color: var(--text-strong); line-height: var(--lh-head); font-weight: 800; }
+:lang(en) { font-family: var(--font-en); }
+.accent  { font-family: var(--font-accent); font-weight: 400; }
+.price   { font-family: var(--font-head-en); font-weight: 700; font-size: var(--fs-price); color: var(--z-berry-600); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: var(--r-sm); }
+
+/* ---- Block-and-pills ---- */
+.block      { background: var(--bg-accent); border-radius: var(--r-lg); padding: var(--s-6); }
+.block--dark{ background: var(--bg-inverse); color: var(--text-inverse); }
+.pill       { display: inline-block; background: var(--z-cocoa); color: var(--z-cream);
+              border-radius: var(--r-pill); padding: var(--s-1) var(--s-4); font-weight: 700; font-size: var(--fs-small); }
+.block--dark .pill { background: var(--z-berry); color: var(--z-cocoa); }
+
+/* ---- Buttons ---- */
+.btn { min-height: var(--btn-h); padding: 0 28px; border-radius: var(--r-pill); font: 700 1.125rem/1 var(--font-ar);
+       display: inline-flex; align-items: center; gap: var(--s-2); border: 2px solid transparent;
+       transition: transform var(--dur-fast) var(--ease-soft), background var(--dur-fast) var(--ease-soft); }
+.btn--primary   { background: var(--z-cocoa); color: var(--z-cream); }
+.btn--primary:hover { background: var(--z-dark); transform: translateY(-2px); }
+.btn--secondary { background: transparent; color: var(--z-cocoa); border-color: var(--z-cocoa); }
+.btn--secondary:hover { background: var(--z-berry-100); }
+.btn--on-dark   { background: var(--z-berry); color: var(--z-cocoa); }
+.btn[disabled]  { opacity: .45; cursor: not-allowed; transform: none; }
